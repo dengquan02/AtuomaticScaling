@@ -2,7 +2,8 @@ import segmentation_models as sm
 from keras_radam import RAdam
 import tensorflow as tf
 import os
-from keras import Model, layers, optimizers
+#from keras import Model, layers, optimizers
+from tensorflow.keras import Model, layers, optimizers
 from keras.layers import Input, concatenate, Conv2D, MaxPooling2D, Conv2DTranspose
 
 def Dias_Unet(cfgs):

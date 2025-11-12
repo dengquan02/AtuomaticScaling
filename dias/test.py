@@ -8,6 +8,22 @@ import segmentation_models as sm
 import matplotlib.pyplot as plt
 import os
 
+def plot(y, name, idx):
+    plt.subplot(3,3,1+3*idx)
+    plt.imshow(y[0,:,:,0])
+    plt.gca().invert_yaxis()
+    plt.title(name + ':E')
+
+    plt.subplot(3,3,2+3*idx)
+    plt.imshow(y[0,:,:,1])
+    plt.gca().invert_yaxis()
+    plt.title(name + ':F1')
+    
+    plt.subplot(3,3,3+3*idx)
+    plt.imshow(y[0,:,:,2])
+    plt.gca().invert_yaxis()
+    plt.title(name + ':F2')
+
 def test(cfgs):
     print('Setting Model...')
     # set up model
@@ -22,6 +38,13 @@ def test(cfgs):
     dataManager = IonoDataManager(cfgs)
     all_test_num = len(dataManager.test_data_list)
 
+    # plot image save directory
+    img_save_dir = cfgs['Test']['ImgSaveDir']
+    if os.path.exists(img_save_dir):
+        pass
+    else:
+        os.makedirs(img_save_dir)
+
     # if only save MinH and MaxF
     if cfgs['Test']['TestSave'] == 'OnlyMinHMaxF':
         res_mat = np.zeros([len(dataManager.test_data_list),3,6])
@@ -31,8 +54,45 @@ def test(cfgs):
             res_mat[idx,:,0:2] = get_minH_maxF(human_res,threshold)
             res_mat[idx,:,2:4] = get_minH_maxF(artist_res,threshold)
             res_mat[idx,:,4:6] = get_minH_maxF(Dias_res,threshold)
+
             if idx%100==0:
                 print(res_mat[idx,:])
+
+                plt.figure(figsize=(16,16))
+                plot(human_res, 'human_res', 0)
+                plot(artist_res, 'artist_res', 1)
+                plot(Dias_res, 'Dias_res', 2)
+                plt.savefig(img_save_dir+'IDX_{}_split.png'.format(idx),dpi=300)
+                plt.close()
+
+                plt.figure(figsize=(20,8))
+                plt.subplot(1,4,1)
+                plt.imshow(test_data[0,:,:,:])
+                plt.gca().invert_yaxis()
+                plt.title('test_data') 
+                plt.ylabel('VHSP(N)')
+                plt.xlabel('CFSP(N)')
+                plt.subplot(1,4,2)
+                plt.imshow(human_res[0,:,:,:])
+                plt.gca().invert_yaxis()
+                plt.title('human_res') 
+                plt.ylabel('VHSP(N)')
+                plt.xlabel('CFSP(N)')
+                plt.subplot(1,4,3)
+                plt.imshow(artist_res[0,:,:,:])
+                plt.gca().invert_yaxis()
+                plt.title('artist_res')
+                plt.ylabel('VHSP(N)')
+                plt.xlabel('CFSP(N)')
+                plt.subplot(1,4,4)
+                plt.imshow(Dias_res[0,:,:,:])
+                plt.gca().invert_yaxis()
+                plt.title('Dias_res') 
+                plt.ylabel('VHSP(N)')
+                plt.xlabel('CFSP(N)')
+                plt.savefig(img_save_dir+'IDX_{}.png'.format(idx),dpi=300)
+                plt.close()
+
         np.save(cfgs['Test']['SavePath']+'MinHMaxF.npy',res_mat)
     # if save All outputs of the model
     elif cfgs['Test']['TestSave'] == 'AllOutput':

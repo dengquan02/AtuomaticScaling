@@ -50,8 +50,9 @@ class IonoDataManager():
         ori_width = np.shape(ori_x)[1]
         x_train[0,:ori_height,:ori_width,0] = ori_x[:,:,0]/np.max(ori_x[:,:,0])
         x_train[0,:ori_height,:ori_width,1] = ori_x[:,:,1]/np.max(ori_x[:,:,1])
-        x_train[0,:ori_height,:ori_width,2] = ori_x[:,:,2]/np.max(ori_x[:,:,2])
-        y_train[0,:ori_height,:ori_width,:] = ori_y[:,:,:]/1.0
+        # x_train[0,:ori_height,:ori_width,2] = ori_x[:,:,2]/np.max(ori_x[:,:,2])
+        # y_train[0,:ori_height,:ori_width,:] = ori_y[:,:,:]/1.0
+        y_train[0,:ori_height,:ori_width,0:2] = ori_y[:,:,1:3]/1.0
         y_train[0,:,:,:] = refine_gt(y_train[0,:,:,:])
         
         return x_train,y_train
@@ -84,12 +85,14 @@ class IonoDataManager():
         ori_width = np.shape(ori_x)[1]
         x_test[0,:ori_height,:ori_width,0] = ori_x[:,:,0]/np.max(ori_x[:,:,0])
         x_test[0,:ori_height,:ori_width,1] = ori_x[:,:,1]/np.max(ori_x[:,:,1])
-        x_test[0,:ori_height,:ori_width,2] = ori_x[:,:,2]/np.max(ori_x[:,:,2])
+        # x_test[0,:ori_height,:ori_width,2] = ori_x[:,:,2]/np.max(ori_x[:,:,2])
 
-        y_test[0,:ori_height,:ori_width,:] = ori_y[:,:,:]/1.0
+        # y_test[0,:ori_height,:ori_width,:] = ori_y[:,:,:]/1.0
+        y_test[0,:ori_height,:ori_width,0:2] = ori_y[:,:,1:3]/1.0
         #y_test[0,:,:,:] = refine_gt(y_test[0,:,:,:])
         
-        art_test[0,:ori_height,:ori_width,:] = art_y[:,:,:]/1.0
+        # art_test[0,:ori_height,:ori_width,:] = art_y[:,:,:]/1.0
+        art_test[0,:ori_height,:ori_width,0:2] = art_y[:,:,1:3]/1.0
         #art_test[0,:,:,:] = refine_gt(art_test[0,:,:,:])
 
         return x_test, y_test, art_test

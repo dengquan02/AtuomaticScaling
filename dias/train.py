@@ -4,6 +4,8 @@ from dias.model.FPN_Model import Dias_FPN
 from dias.model.Unet_Model import Dias_Unet
 from dias.dataIO.data import IonoDataManager
 import segmentation_models as sm
+import matplotlib
+matplotlib.use('Agg') 
 import matplotlib.pyplot as plt
 import os
 
@@ -72,7 +74,8 @@ def train(cfgs):
 
         # Save model
         if idx % save_inverval == 0:
-            model.save(model_save_dir+'STEP_{}.model'.format(idx))
+            #model.save(model_save_dir+'STEP_{}.model'.format(idx))
+            model.save_weights(model_save_dir+'STEP_{}.model'.format(idx))
             np.save(model_save_dir+'hist.npy',hist_list)
     
     return

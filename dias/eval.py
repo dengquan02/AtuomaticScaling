@@ -105,6 +105,7 @@ def calculate_params(res_mat):
         AVG_ART_Recall_up += res_dict[layer]['ART_TruePositiveNum']
         AVG_ART_Recall_down += (res_dict[layer]['ART_TruePositiveNum'] + res_dict[layer]['ART_FalseNegativeNum'])
         res_dict[layer]['ART_Recall'] = res_dict[layer]['ART_TruePositiveNum']/(res_dict[layer]['ART_TruePositiveNum'] + res_dict[layer]['ART_FalseNegativeNum'])
+        res_dict[layer]['ART_F-Score'] = 2*res_dict[layer]['ART_Precision']*res_dict[layer]['ART_Recall']/(res_dict[layer]['ART_Precision']+res_dict[layer]['ART_Recall'])
 
         AVG_Dias_minH_abs_dev_up += res_dict[layer]['Dias_minH_abs_dev']
         AVG_Dias_minH_abs_dev_down += res_dict[layer]['Dias_TruePositiveNum']
@@ -118,16 +119,19 @@ def calculate_params(res_mat):
         AVG_Dias_Recall_up += res_dict[layer]['Dias_TruePositiveNum']
         AVG_Dias_Recall_down += res_dict[layer]['Dias_TruePositiveNum'] + res_dict[layer]['Dias_FalseNegativeNum']
         res_dict[layer]['Dias_Recall'] = res_dict[layer]['Dias_TruePositiveNum']/(res_dict[layer]['Dias_TruePositiveNum'] + res_dict[layer]['Dias_FalseNegativeNum'])
-    
+        res_dict[layer]['Dias_F-Score'] = 2*res_dict[layer]['Dias_Precision']*res_dict[layer]['Dias_Recall']/(res_dict[layer]['Dias_Precision']+res_dict[layer]['Dias_Recall'])
+
     res_dict['AVG_ART_minH_abs_dev'] = AVG_ART_minH_abs_dev_up/AVG_ART_minH_abs_dev_down
     res_dict['AVG_ART_maxF_abs_dev'] = AVG_ART_maxF_abs_dev_up/AVG_ART_maxF_abs_dev_down
     res_dict['AVG_ART_Precision'] = AVG_ART_Precision_up/AVG_ART_Precision_down
     res_dict['AVG_ART_Recall'] = AVG_ART_Recall_up/AVG_ART_Recall_down
+    res_dict['AVG_ART_F-Score'] = 2*res_dict['AVG_ART_Precision']*res_dict['AVG_ART_Recall']/(res_dict['AVG_ART_Precision']+res_dict['AVG_ART_Recall'])
 
     res_dict['AVG_Dias_minH_abs_dev'] = AVG_Dias_minH_abs_dev_up/AVG_Dias_minH_abs_dev_down
     res_dict['AVG_Dias_maxF_abs_dev'] = AVG_Dias_maxF_abs_dev_up/AVG_Dias_maxF_abs_dev_down
     res_dict['AVG_Dias_Precision'] = AVG_Dias_Precision_up/AVG_Dias_Precision_down
     res_dict['AVG_Dias_Recall'] = AVG_Dias_Recall_up/AVG_Dias_Recall_down
+    res_dict['AVG_Dias_F-Score'] = 2*res_dict['AVG_Dias_Precision']*res_dict['AVG_Dias_Recall']/(res_dict['AVG_Dias_Precision']+res_dict['AVG_Dias_Recall'])
 
     for layerKey in res_dict.keys():
         if 'AVG' in layerKey:
