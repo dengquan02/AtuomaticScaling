@@ -1,0 +1,67 @@
+Segmentation Models: using `keras` framework.
+Start Evaluation
+Layer E   Dias_TruePositiveNum:   1037.0000
+Layer E   Dias_FalsePositiveNum:   177.0000
+Layer E   Dias_TrueNegativeNum:   1668.0000
+Layer E   Dias_FalseNegativeNum:   93.0000
+Layer E   Dias_minH_abs_dev:   0.9537
+Layer E   Dias_maxF_abs_dev:   2.0617
+Layer E   ART_TruePositiveNum:   859.0000
+Layer E   ART_FalsePositiveNum:   356.0000
+Layer E   ART_TrueNegativeNum:   1489.0000
+Layer E   ART_FalseNegativeNum:   271.0000
+Layer E   ART_minH_abs_dev:   1.6251
+Layer E   ART_maxF_abs_dev:   2.7823
+Layer E   ART_Precision:   0.7070
+Layer E   ART_Recall:   0.7602
+Layer E   ART_F-Score:   0.7326
+Layer E   Dias_Precision:   0.8542
+Layer E   Dias_Recall:   0.9177
+Layer E   Dias_F-Score:   0.8848
+Layer F1   Dias_TruePositiveNum:   737.0000
+Layer F1   Dias_FalsePositiveNum:   69.0000
+Layer F1   Dias_TrueNegativeNum:   2101.0000
+Layer F1   Dias_FalseNegativeNum:   68.0000
+Layer F1   Dias_minH_abs_dev:   4.4030
+Layer F1   Dias_maxF_abs_dev:   1.4016
+Layer F1   ART_TruePositiveNum:   275.0000
+Layer F1   ART_FalsePositiveNum:   22.0000
+Layer F1   ART_TrueNegativeNum:   2148.0000
+Layer F1   ART_FalseNegativeNum:   530.0000
+Layer F1   ART_minH_abs_dev:   7.0255
+Layer F1   ART_maxF_abs_dev:   1.6473
+Layer F1   ART_Precision:   0.9259
+Layer F1   ART_Recall:   0.3416
+Layer F1   ART_F-Score:   0.4991
+Layer F1   Dias_Precision:   0.9144
+Layer F1   Dias_Recall:   0.9155
+Layer F1   Dias_F-Score:   0.9150
+Layer F2   Dias_TruePositiveNum:   2506.0000
+Layer F2   Dias_FalsePositiveNum:   21.0000
+Layer F2   Dias_TrueNegativeNum:   363.0000
+Layer F2   Dias_FalseNegativeNum:   85.0000
+Layer F2   Dias_minH_abs_dev:   3.9924
+Layer F2   Dias_maxF_abs_dev:   2.2450
+Layer F2   ART_TruePositiveNum:   2215.0000
+Layer F2   ART_FalsePositiveNum:   50.0000
+Layer F2   ART_TrueNegativeNum:   334.0000
+Layer F2   ART_FalseNegativeNum:   376.0000
+Layer F2   ART_minH_abs_dev:   9.2515
+Layer F2   ART_maxF_abs_dev:   3.7883
+Layer F2   ART_Precision:   0.9779
+Layer F2   ART_Recall:   0.8549
+Layer F2   ART_F-Score:   0.9123
+Layer F2   Dias_Precision:   0.9917
+Layer F2   Dias_Recall:   0.9672
+Layer F2   Dias_F-Score:   0.9793
+AVG  AVG_ART_minH_abs_dev:   7.1126
+AVG  AVG_ART_maxF_abs_dev:   3.3544
+AVG  AVG_ART_Precision:   0.8867
+AVG  AVG_ART_Recall:   0.7399
+AVG  AVG_ART_F-Score:   0.8067
+AVG  AVG_Dias_minH_abs_dev:   3.3269
+AVG  AVG_Dias_maxF_abs_dev:   2.0554
+AVG  AVG_Dias_Precision:   0.9413
+AVG  AVG_Dias_Recall:   0.9456
+AVG  AVG_Dias_F-Score:   0.9435
+Done Evaluation
